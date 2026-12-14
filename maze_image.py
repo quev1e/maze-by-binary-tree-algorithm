@@ -10,12 +10,12 @@ BACKGROUND = 'white'
 WALL_COLOR = 'black'
 
 
-def draw_maze(maze, filename):
+def draw_maze(maze, filename, cell_size=CELL_SIZE):
     """
     Создаёт изображение лабиринта
     """
-    image_width = MARGIN * 2 + maze.width * CELL_SIZE
-    image_height = MARGIN * 2 + maze.height * CELL_SIZE
+    image_width = MARGIN * 2 + maze.width * cell_size
+    image_height = MARGIN * 2 + maze.height * cell_size
 
     image = Image.new('RGB', (image_width, image_height), BACKGROUND)
 
@@ -43,10 +43,10 @@ def draw_maze(maze, filename):
     # Стены между клетками
     for cell_coords, cell in maze.cells.items():
 
-        left = MARGIN + cell_coords[0] * CELL_SIZE
-        top = MARGIN + cell_coords[1] * CELL_SIZE
-        right = left + CELL_SIZE
-        bottom = top + CELL_SIZE
+        left = MARGIN + cell_coords[0] * cell_size
+        top = MARGIN + cell_coords[1] * cell_size
+        right = left + cell_size
+        bottom = top + cell_size
 
         ways = {
             cell.up: [
@@ -69,9 +69,9 @@ def draw_maze(maze, filename):
 
     # Вход и выход и лабиринта
     start_and_finish = [
-        [(MARGIN, MARGIN), (MARGIN + CELL_SIZE, MARGIN)],
+        [(MARGIN, MARGIN), (MARGIN + cell_size, MARGIN)],
         [
-            (image_width - MARGIN - CELL_SIZE, image_height - MARGIN),
+            (image_width - MARGIN - cell_size, image_height - MARGIN),
             (image_width - MARGIN, image_height - MARGIN)
         ]
     ]

@@ -102,7 +102,7 @@ def main(argv=None):
         save_to_text(maze, args.text)
 
     if args.image:
-        draw_maze(maze, args.image)
+        draw_maze(maze, args.image, args.cell_size)
 
     if args.solve:
         show_route(maze, True)

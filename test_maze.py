@@ -272,9 +272,12 @@ def passage_open(maze, coords1, coords2):
 
 class TestMazeSolver(unittest.TestCase):
 
-    def assert_valid_path(self, maze, path, start, finish):
+    def assert_valid_path(self, maze, path):
         """Проверяет, что путь корректен."""
         coords = as_coords(path)
+
+        start = maze.cells[(0, 0)]
+        finish = maze.cells[(maze.width - 1, maze.height - 1)]
 
         self.assertIsNotNone(coords, "Путь не найден, хотя должен существовать")
         self.assertGreaterEqual(len(coords), 1, "Путь пустой")
@@ -309,10 +312,7 @@ class TestMazeSolver(unittest.TestCase):
         for x in range(4):
             connect(maze, (x, 0), (x + 1, 0))
 
-        start = maze.cells[(0, 0)]
-        finish = maze.cells[(4, 0)]
-
-        path = solve_maze_by_bfs(maze, start, finish)
+        path = solve_maze_by_bfs(maze)
 
         self.assertEqual(
             as_coords(path),
@@ -326,10 +326,7 @@ class TestMazeSolver(unittest.TestCase):
         for y in range(4):
             connect(maze, (0, y), (0, y + 1))
 
-        start = maze.cells[(0, 0)]
-        finish = maze.cells[(0, 4)]
-
-        path = solve_maze_by_bfs(maze, start, finish)
+        path = solve_maze_by_bfs(maze)
 
         self.assertEqual(
             as_coords(path),
@@ -345,10 +342,7 @@ class TestMazeSolver(unittest.TestCase):
         connect(maze, (1, 1), (1, 2))
         connect(maze, (1, 2), (2, 2))
 
-        start = maze.cells[(0, 0)]
-        finish = maze.cells[(2, 2)]
-
-        path = solve_maze_by_bfs(maze, start, finish)
+        path = solve_maze_by_bfs(maze)
 
         self.assertEqual(
             as_coords(path),
@@ -356,24 +350,18 @@ class TestMazeSolver(unittest.TestCase):
         )
 
     def test_start_equals_finish(self):
-        """Если старт совпадает с финишем, путь состоит из одной клетки."""
-        maze = build_empty_maze(2, 2)
+        """В лабиринте 1x1 старт совпадает с финишем."""
+        maze = build_empty_maze(1, 1)
 
-        start = maze.cells[(0, 0)]
-        finish = maze.cells[(0, 0)]
-
-        path = solve_maze_by_bfs(maze, start, finish)
+        path = solve_maze_by_bfs(maze)
 
         self.assertEqual(as_coords(path), [(0, 0)])
 
     def test_no_path(self):
-        """Если пути нет, возвращается None или пустой список."""
+        """Если пути нет, возвращается None."""
         maze = build_empty_maze(2, 2)
 
-        start = maze.cells[(0, 0)]
-        finish = maze.cells[(1, 1)]
-
-        path = solve_maze_by_bfs(maze, start, finish)
+        path = solve_maze_by_bfs(maze)
 
         self.assertTrue(
             path is None or path == [],
@@ -402,10 +390,7 @@ class TestMazeSolver(unittest.TestCase):
         connect(maze, (1, 2), (1, 1))
         connect(maze, (1, 1), (2, 1))
 
-        start = maze.cells[(0, 0)]
-        finish = maze.cells[(2, 2)]
-
-        path = solve_maze_by_bfs(maze, start, finish)
+        path = solve_maze_by_bfs(maze)
         coords = as_coords(path)
 
         self.assertIsNotNone(coords)
@@ -427,12 +412,9 @@ class TestMazeSolver(unittest.TestCase):
         connect(maze, (2, 2), (2, 3))
         connect(maze, (2, 3), (3, 3))
 
-        start = maze.cells[(0, 0)]
-        finish = maze.cells[(3, 3)]
+        path = solve_maze_by_bfs(maze)
 
-        path = solve_maze_by_bfs(maze, start, finish)
-
-        self.assert_valid_path(maze, path, start, finish)
+        self.assert_valid_path(maze, path)
 
     def test_solver_on_generated_mazes(self):
         """BFS находит корректный путь в сгенерированных лабиринтах."""
@@ -441,28 +423,17 @@ class TestMazeSolver(unittest.TestCase):
                 random.seed(seed)
                 maze = create_maze_by_binary_tree(6, 8)
 
-                start = maze.cells[(0, 0)]
-                finish = maze.cells[(maze.width - 1, maze.height - 1)]
+                path = solve_maze_by_bfs(maze)
 
-                path = solve_maze_by_bfs(maze, start, finish)
-
-                self.assert_valid_path(maze, path, start, finish)
+                self.assert_valid_path(maze, path)
 
     def test_solver_does_not_revisit_cells(self):
         """BFS не должен возвращать путь с повторяющимися клетками."""
         random.seed(7)
         maze = create_maze_by_binary_tree(10, 10)
 
-        start = maze.cells[(0, 0)]
-        finish = maze.cells[(maze.width - 1, maze.height - 1)]
-
-        path = solve_maze_by_bfs(maze, start, finish)
+        path = solve_maze_by_bfs(maze)
         coords = as_coords(path)
 
         self.assertIsNotNone(coords)
         self.assertEqual(len(coords), len(set(coords)))
-
-
-
-if __name__ == "__main__":
-    unittest.main()

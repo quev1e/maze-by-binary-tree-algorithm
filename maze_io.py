@@ -10,7 +10,7 @@ def show_route(maze, lenght: bool):
     route = solve_maze_by_bfs(maze)
 
     if not route:
-        print("В лабиринте нет пути")
+        return "В лабиринте нет пути"
 
     x, y = route[0].coords
     string = f'({x}, {y})'
@@ -94,7 +94,7 @@ def load_from_text(file: str):
                     print(f"Ошибка данных в строке {string_num} ('{string}'): {e}.")
                     return None
 
-        return maze, start, finish
+        return maze
 
     except FileNotFoundError:
         print(f"Ошибка: файл '{file}' не найден.")
