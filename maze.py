@@ -220,7 +220,3 @@ def solve_maze_by_bfs(maze):
     route.append(start)
     route.reverse()
     return route
-
-
-
-

@@ -1,3 +1,5 @@
+"""Тесты для генерации и решения лабиринта"""
+
 import random
 import unittest
 from maze import Maze, MazeCell, create_maze_by_binary_tree, solve_maze_by_bfs
@@ -437,3 +439,6 @@ class TestMazeSolver(unittest.TestCase):
 
         self.assertIsNotNone(coords)
         self.assertEqual(len(coords), len(set(coords)))
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,7 +1,9 @@
+"""Ввод и вывод лабиринта с текстовыми форматами"""
+
 from maze import solve_maze_by_bfs, Maze, MazeCell
 
 
-def show_route(maze, lenght: bool):
+def show_route(maze, length: bool):
     """
     Выводит путь прохождения
     лабиринта в читаемом виде
@@ -10,7 +12,8 @@ def show_route(maze, lenght: bool):
     route = solve_maze_by_bfs(maze)
 
     if not route:
-        return "В лабиринте нет пути"
+        print("В лабиринте нет пути")
+        return
 
     x, y = route[0].coords
     string = f'({x}, {y})'
@@ -21,7 +24,7 @@ def show_route(maze, lenght: bool):
 
     print(string)
 
-    if lenght:
+    if length:
         print(len(route) - 1)
 
 
@@ -60,14 +63,14 @@ def load_from_text(file: str):
 
             # Данные о лабиринте
             height = int(maze_data['height'])
-            wigth = int(maze_data['width'])
+            width = int(maze_data['width'])
             start = tuple(map(int, maze_data['start'].split(',')))
             finish = tuple(map(int, maze_data['finish'].split(',')))
 
             if len(start) != 2 or len(finish) != 2:
                 raise ValueError("Координаты start и finish должны содержать ровно два числа")
 
-            maze = Maze(height=height, width=wigth)
+            maze = Maze(height=height, width=width)
 
             # Ячейки лабиринта
             for string_num, string in enumerate(f, start=5):
@@ -106,4 +109,3 @@ def load_from_text(file: str):
         print(f"Ошибка данных в заголовке файла: {e}.")
 
     return None
-

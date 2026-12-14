@@ -78,6 +78,9 @@ def main(argv=None):
     try:
         if args.load_text:
             maze = load_from_text(args.load_text)
+            if maze is None:
+                parser.error("Не удалось загрузить лабиринт из текста")
+
         elif args.load_image:
             maze = load_from_image(
                 args.load_image,
