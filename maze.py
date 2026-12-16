@@ -1,5 +1,6 @@
 """Построение и решение лабиринта"""
 from random import randint
+from collections import deque
 
 
 class MazeCell:
@@ -182,14 +183,14 @@ def solve_maze_by_bfs(maze):
     start = maze.cells[(0,0)]
     finish = maze.cells[(maze.width - 1, maze.height - 1)]
 
-    queue = [start]
+    queue = deque([start])
     visited = {start.coords}
     parent = {start.coords: None}
 
 
     while queue:
 
-        cell = queue.pop(0)
+        cell = queue.popleft()
         if cell.coords == finish.coords:
             break
 

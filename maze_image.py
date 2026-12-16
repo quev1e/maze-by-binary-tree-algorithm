@@ -33,11 +33,13 @@ def draw_maze(maze, filename, cell_size=CELL_SIZE):
         (image.width - MARGIN, image.height - MARGIN)
     ]
 
+    wall_thickness = max(1, min(WALL_THICKNESS, cell_size // 5))
+
     for comb in [[0, 1], [0, 2], [1, 3], [2, 3]]:
         draw.line(
             [borders[comb[0]], borders[comb[1]]],
             fill=WALL_COLOR,
-            width=WALL_THICKNESS
+            width=wall_thickness
         )
 
     # Стены между клетками
@@ -48,23 +50,23 @@ def draw_maze(maze, filename, cell_size=CELL_SIZE):
         right = left + cell_size
         bottom = top + cell_size
 
-        ways = {
-            cell.up: [
-                (left, top),
-                (right, top)
-            ],
-            cell.left: [
-                (left, top),
-                (left, bottom)
-            ]
-        }
+        ways = [
+            (
+                cell.up,
+                [(left, top), (right, top)]
+            ),
+            (
+                cell.left,
+                [(left, top), (left, bottom)]
+            )
+        ]
 
-        for way, coords in ways.items():
+        for way, coords in ways:
             if way == 0:
                 draw.line(
                     coords,
                     fill=WALL_COLOR,
-                    width=WALL_THICKNESS
+                    width=wall_thickness
                 )
 
     # Вход и выход и лабиринта
@@ -79,7 +81,7 @@ def draw_maze(maze, filename, cell_size=CELL_SIZE):
         draw.line(
             line,
             fill=BACKGROUND,
-            width=WALL_THICKNESS
+            width=wall_thickness
         )
 
     if filename[-3:] not in ('png', 'jpg'):
@@ -91,7 +93,6 @@ def draw_maze(maze, filename, cell_size=CELL_SIZE):
 def load_from_image(
     filename,
     cell_size=CELL_SIZE,
-    wall_thickness=WALL_THICKNESS,
     margin=MARGIN,
     threshold=THRESHOLD
 ):
@@ -104,6 +105,8 @@ def load_from_image(
     pixels = image.load()
 
     image_width, image_height = image.size
+
+    wall_thickness = max(1, min(WALL_THICKNESS, cell_size // 5))
 
     if image_width <= 2 * margin or image_height <= 2 * margin:
         raise ValueError('Изображение слишком маленькое для заданного margin')
@@ -126,8 +129,8 @@ def load_from_image(
         for x in range(maze_width):
             maze.append_cell(MazeCell((0, 0, 0, 0), (x, y)))
 
-    inset = max(2, cell_size // 10)
-    band = max(2, wall_thickness)
+    band = max(1, min(wall_thickness, cell_size // 5))
+    inset = max(2, band + 1, cell_size // 10)
 
     def has_dark_horizontal(x1, x2, y):
         """
@@ -187,5 +190,4 @@ def load_from_image(
                     cell.down = 1
 
     return maze
-
 
